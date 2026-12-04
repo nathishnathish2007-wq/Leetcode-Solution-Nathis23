@@ -9,7 +9,8 @@ class Solution {
             lsum+=num;
             int rem=lsum-k;
             if(map.containsKey(rem))len+=map.get(rem);
-            map.put(lsum,map.getOrDefault(lsum,0)+1);
+         
+           map.put(lsum,map.getOrDefault(lsum,0)+1);
 
         }return len;
     }
