@@ -1,18 +1,15 @@
 class Solution {
     public int findMirrorException(int[] nums) {
       int n= nums.length;
-      int f[]=new int[101];
-      for(int i:nums)f[i]++;
-      for(int i:nums){
-        int rev=0; int t=i;
-        while(i!=0){
-            int d=i%10;
-            rev=rev*10+d;
-            i/=10;
+      HashSet<Integer>set=new HashSet<>();
+      for(int num:nums)set.add(num);
+      for(int num:set){
+        int rev=0  ;int m=num;
+        while(m!=0){
+            rev=rev*10+m%10;
+            m/=10;
         }
-        if(f[rev]==0)return t;
-      }
-      
-      return -1;
+        if(!set.contains(rev))return num;
+      }return -1;
     }
 }
