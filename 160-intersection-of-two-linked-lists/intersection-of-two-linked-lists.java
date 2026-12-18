@@ -10,24 +10,14 @@
  * }
  */
 public class Solution {
-    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-       Stack<ListNode>s1=new Stack<>();
-        Stack<ListNode>s2=new Stack<>();
-        while(headA!=null){
-            s1.push(headA);
-            headA=headA.next;
-        }
-        while(headB!=null){
-            s2.push(headB);
-            headB=headB.next;
-        }
-        ListNode i=null;
-        while(!s1.isEmpty()&&!s2.isEmpty()){
-            if(s1.peek()==s2.peek()){
-                i=s1.pop();
-                s2.pop();
-            }
-            else break;
-        }return i;
+    public ListNode getIntersectionNode(ListNode h1, ListNode h2) {
+      if(h1==null ||h2==null)return null;
+      ListNode a=h1;
+      ListNode b=h2;
+      while(a!=b){
+        a=(a==null)?h2:a.next;
+        b=(b==null)?h1:b.next;
+      }
+      return a;
     }
 }
