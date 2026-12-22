@@ -15,12 +15,12 @@
  */
 class Solution {
     public int sumRootToLeaf(TreeNode root) {
-        return sumof(root, 0);
-    }
-    public int sumof(TreeNode root,int sum){
-        if(root==null)return 0;
-        sum=(2*sum)+root.val;
-        if(root.left==null&&root.right==null)return sum;
-        return sumof(root.left,sum)+sumof(root.right,sum);
-    }
+        return sum(root,0);}
+public int sum(TreeNode root,int sum){
+    if(root==null) return 0;
+    sum=sum*2+root.val;
+    if(root.left==null && root.right==null)return sum;
+    return sum(root.left,sum)+sum(root.right,sum);
 }
+        
+    }
