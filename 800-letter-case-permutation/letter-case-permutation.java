@@ -1,26 +1,25 @@
 class Solution {
     public List<String> letterCasePermutation(String s) {
+        List<String>list=new ArrayList<>();
+        char[]arr=s.toCharArray();
+        dfs(list,0,arr);
+      
+      return list;
         
-       List<String>res=new ArrayList<>();
-       char[]arr=s.toCharArray();
-       dfs(arr,0,res);
-       return res;
-
     }
-    public void dfs(char[]arr,int index,List<String>res){
+    public void dfs(List<String>list , int index,char[]arr){
         if(index==arr.length){
-            res.add(new String(arr));
-            return;
+            list.add(new String(arr));
+            return ;
         }
         if(Character.isLetter(arr[index])){
             arr[index]=Character.toLowerCase(arr[index]);
-            dfs(arr,index+1,res);
+            dfs(list,index+1,arr);
 
             arr[index]=Character.toUpperCase(arr[index]);
-            dfs(arr,index+1,res);
+            dfs(list,index+1,arr);
+            
         }
-        else{
-            dfs(arr,index+1,res);
-        }
+        else dfs(list,index+1,arr);
     }
 }
