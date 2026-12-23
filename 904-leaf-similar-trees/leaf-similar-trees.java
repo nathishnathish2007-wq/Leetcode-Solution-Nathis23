@@ -15,16 +15,16 @@
  */
 class Solution {
     public boolean leafSimilar(TreeNode root1, TreeNode root2) {
-        List<Integer>l1=new ArrayList<>();
-        List<Integer>l2=new ArrayList<>();
-        correct(root1,l1);
-        correct(root2,l2);
+       List<Integer>l1=new ArrayList<>();
+       List<Integer>l2=new ArrayList<>();
+       compare(l1,root1);
+       compare(l2,root2);
        return l1.equals(l2);
-    }
-public void correct(TreeNode root,List<Integer>list){
-    if(root==null)return;
+}
+public void compare(List<Integer>list,TreeNode root){
+    if(root==null)return ;
     if(root.left==null && root.right==null)list.add(root.val);
-    correct(root.left,list);
-    correct(root.right,list);
+    compare(list,root.left);
+    compare(list,root.right);
 }
 }
