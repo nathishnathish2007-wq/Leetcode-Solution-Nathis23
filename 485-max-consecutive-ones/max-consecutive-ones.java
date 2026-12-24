@@ -1,15 +1,16 @@
 class Solution {
     public int findMaxConsecutiveOnes(int[] nums) {
-        int max=0;
-        int c=0;
-        for(int n:nums){
-            if(n==0)c=0;
-            else{
-                c++;
-            }
-            if(max<c)max=c;
+       int res=0;
+       int count=0;
+       for(int n :nums){
+        if(n==0)count=0;
+        else {
+            count++;
         }
-        return max;
-
+        if(res<count){
+            res=count;
+        }
+       }
+       return res;
     }
 }
